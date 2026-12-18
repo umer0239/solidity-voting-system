@@ -19,6 +19,7 @@ contract Voting {
 
     address public owner;
     bool public votingOpen = false;
+    bool public electionEnded = false;
 
     // Constructor: identifies the administrator
     constructor() {
@@ -34,12 +35,18 @@ contract Voting {
         _;
     }
 function startVoting() public onlyOwner {
+    require(!electionEnded, "Election has ended");
+    require(!votingOpen, "Voting is already open");
+
     votingOpen = true;
 }
-
 function endVoting() public onlyOwner {
+    require(votingOpen, "Voting is not open");
+
     votingOpen = false;
+    electionEnded = true;
 }
+
    
    
    function addCandidate(string memory _name)

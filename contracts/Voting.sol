@@ -96,6 +96,7 @@ function endVoting() public onlyOwner {
         hasVoted[msg.sender] = true;
 
         candidates[_candidateId - 1].voteCount++;
+        emit VoteCast(msg.sender, _candidateId);
     }
 
     // Retrieve candidate information

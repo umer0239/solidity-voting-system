@@ -10,6 +10,19 @@ contract Voting {
         string name;
         uint256 voteCount;
     }
+    event CandidateAdded(
+    uint256 candidateId,
+    string name
+);
+
+event VoteCast(
+    address voter,
+    uint256 candidateId
+);
+
+event VotingStarted();
+
+event VotingEnded();
 
     // State variables
     Candidate[] public candidates;
@@ -58,12 +71,14 @@ function endVoting() public onlyOwner {
     candidateCount++;
 
     candidates.push(
+       
         Candidate({
-            id: candidateCount,
+            id: candidateCount, 
             name: _name,
             voteCount: 0
         })
     );
+     emit CandidateAdded(candidateCount, _name);
 }
     // Cast a vote
     function vote(uint256 _candidateId) public {

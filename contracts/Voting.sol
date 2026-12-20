@@ -52,12 +52,14 @@ function startVoting() public onlyOwner {
     require(!votingOpen, "Voting is already open");
 
     votingOpen = true;
+    emit VotingStarted();
 }
 function endVoting() public onlyOwner {
     require(votingOpen, "Voting is not open");
 
     votingOpen = false;
     electionEnded = true;
+    emit VotingEnded();
 }
 
    

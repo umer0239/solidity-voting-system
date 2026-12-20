@@ -182,4 +182,20 @@ it("Should emit CandidateAdded event when adding a candidate", async function ()
     "CandidateAdded"
   );
 });
+it("Should emit VoteCast event when a voter votes", async function () {
+  const voting = await viem.deployContract("Voting");
+
+  const [, voter] = await viem.getWalletClients();
+
+  await voting.write.addCandidate(["Ahmed"]);
+  await voting.write.startVoting();
+
+  await viem.assertions.emit(
+    voting.write.vote([1n], {
+      account: voter.account,
+    }),
+    voting,
+    "VoteCast"
+  );
+});
 });

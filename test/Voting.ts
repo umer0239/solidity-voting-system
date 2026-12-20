@@ -173,4 +173,13 @@ it("Should prevent adding candidates after voting starts", async function () {
 
   assert.equal(await voting.read.candidateCount(), 1n);
 });
+it("Should emit CandidateAdded event when adding a candidate", async function () {
+  const voting = await viem.deployContract("Voting");
+
+  await viem.assertions.emit(
+    voting.write.addCandidate(["Ahmed"]),
+    voting,
+    "CandidateAdded"
+  );
+});
 });
